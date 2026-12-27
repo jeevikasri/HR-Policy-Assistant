@@ -1,7 +1,6 @@
 # HR Policy Assistant (RAG)
 
 ## What it does
-## What it does
 An HR assistant that lets employees ask questions about company policies, such as leave, work from home, expenses and the code of conduct, and get answers taken from the policy documents. It uses Retrieval-Augmented Generation (RAG): it finds the most relevant passages, then has Gemini answer from them, citing the source file. If the documents don't cover a question, it says so instead of guessing.
 
 ## How it works
