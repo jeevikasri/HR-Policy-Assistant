@@ -4,17 +4,12 @@ from rag import answer
 
 app = FastAPI()
 
-
 class Question(BaseModel):
     text: str
-
-
 @app.get("/")
 def home():
     return {"message": "HR assistant is running"}
 
-
-@app.post("/ask")
 @app.post("/ask")
 def ask(q: Question):
     if not q.text.strip():
