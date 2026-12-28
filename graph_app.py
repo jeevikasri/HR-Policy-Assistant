@@ -1,8 +1,6 @@
 from rag import answer
-
 from typing import TypedDict
 from langgraph.graph import StateGraph, START, END
-
 
 class State(TypedDict):
     question: str
@@ -12,7 +10,6 @@ class State(TypedDict):
 
 ACTION_STARTS = ("apply", "book", "request", "submit", "raise", "create")
 POLITE_STARTS = ("please ", "can you ", "could you ", "kindly ")
-
 
 def classify(state: State):
     q = state["question"].lower().strip()
@@ -29,21 +26,16 @@ def policy_node(state: State):
 def action_node(state: State):
     return {"reply": "Proposed action: " + state["question"]}
 
-
 def approval_node(state: State):
     print("Proposed action:", state["question"])
     choice = input("Approve? (yes/no): ").strip().lower()
     return {"approved": choice == "yes"}
 
-
 def after_approval(state: State):
     return "run" if state["approved"] else "cancel"
 
-
 def run_tool(state: State):
-    print("run_tool reached")
     return {"reply": "Done (simulated): " + state["question"]}
-
 
 def cancel_node(state: State):
     return {"reply": "Cancelled. No action was taken."}
@@ -73,6 +65,6 @@ graph = builder.compile()
 result = graph.invoke({"question": "Apply leave for me tomorrow"})
 print("FINAL REPLY:", result["reply"])
 
+#if use of jupyter Notebook
 from IPython.display import Image, display
-
 display(Image(graph.get_graph().draw_mermaid_png()))
