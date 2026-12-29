@@ -23,9 +23,11 @@ An 11-question test set (including refusals, paraphrases and typos) passed 11 of
 - Built with Python, sentence-transformers, Gemini, FastAPI and Docker.
 
 ## Limitations
-- Currently uses only four small sample HR policy documents, so its knowledge is limited to the available documents.
-- Uses the Gemini API, so availability and usage depend on the provider's API limits and free-tier quota.
-- The test set contains only 11 questions, so further testing with more questions and real-world scenarios is needed.
+- Uses four small sample HR documents that I wrote myself, so it hasn't been tested on real policy documents with messier formatting.
+- Depends on one external provider (Gemini). If the API is unavailable or the free quota runs out, the service returns a 503 error.
+- The test set has only 11 questions. It doesn't yet cover questions that need facts from several paragraphs, or a wide range of real user wording.
+- The LangGraph router uses simple keyword rules, which can misroute unusual phrasings. Human approval before any action limits the damage of a wrong route.
+- The Docker container downloads the embedding model on every start, so startup is slow.
 
 ## What I learned
 Building this project helped me understand how embeddings, cosine similarity, and retrieval work together in a RAG pipeline. One thing that surprised me during testing was that even when a question was phrased differently or contained typos, the system could still retrieve relevant information based on semantic similarity.
